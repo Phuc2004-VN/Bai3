@@ -1,36 +1,39 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html}">
 <head>
-    <meta charset="UTF-8">
     <title>Danh sách sách</title>
 </head>
 <body>
-    <h1>Danh sách sách</h1>
-    
-    <a href="/books/add" class="btn">Thêm sách mới</a>
-    <br><br>
+    <div layout:fragment="content">
+        <h1 class="text-center mb-4">Danh sách sách</h1> <div class="mb-3">
+            <a href="/books/add" class="btn btn-primary">Thêm sách mới</a>
+        </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Tiêu đề</th>
-                <th>Tác giả</th>
-                <th>Hành động</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="book : ${books}">
-                <td th:text="${book.id}">ID</td>
-                <td th:text="${book.title}">Tiêu đề</td>
-                <td th:text="${book.author}">Tác giả</td>
-                <td>
-                    <a th:href="@{/books/edit/{id}(id=${book.id})}" class="btn">Sửa</a>
-                    <a th:href="@{/books/delete/{id}(id=${book.id})}" class="btn btn-danger" 
-                       onclick="return confirm('Bạn có chắc muốn xóa?');">Xóa</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Tiêu đề</th>
+                    <th>Tác giả</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.id}"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td>
+                        <a th:href="@{/books/edit/{id}(id=${book.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                        <a th:href="@{/books/delete/{id}(id=${book.id})}" 
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa?');">Xóa</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </body>
 </html>
